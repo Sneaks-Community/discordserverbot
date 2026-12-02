@@ -317,15 +317,15 @@ bot.on(Events.ShardError, (error, shardId) => {
 });
 
 bot.on(Events.ShardReconnecting, (shardId) => {
-    botLogger.warn({ shardId }, "Shard reconnecting to Discord");
+    botLogger.debug({ shardId }, "Shard reconnecting to Discord");
 });
 
 bot.on(Events.ShardResume, (shardId, replayedEvents) => {
-    botLogger.info({ replayedEvents, shardId }, "Shard resumed its session");
+    botLogger.debug({ replayedEvents, shardId }, "Shard resumed its session");
 });
 
 bot.on(Events.ShardReady, (shardId) => {
-    botLogger.info({ shardId }, "Shard ready");
+    botLogger.debug({ shardId }, "Shard ready");
 });
 
 // Inside Docker's 10s default grace period, so the process exits on its own terms.
